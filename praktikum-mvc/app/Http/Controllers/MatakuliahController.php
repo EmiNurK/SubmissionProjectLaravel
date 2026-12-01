@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Matakuliah;
 use Illuminate\Http\Request;
 
-
 class MatakuliahController extends Controller
 {
     // Menampilkan seluruh data mata kuliah

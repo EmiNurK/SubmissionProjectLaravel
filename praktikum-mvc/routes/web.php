@@ -4,6 +4,9 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\MahasiswaController;
 use App\Http\Controllers\JurusanController;
 use App\Http\Controllers\MatakuliahController;
+use App\Http\Controllers\BeritaController;
+use App\Http\Controllers\ProdukController;
+
   
 Route::get('/', function () { 
     return view('welcome'); 
@@ -81,7 +84,6 @@ Route::permanentRedirect('/katalog-lama', '/info');
 Route::fallback(function () { 
     return response('Maaf, halaman yang Anda cari tidak tersedia.', 404); 
 }); 
-use App\Http\Controllers\ProdukController;
 
 Route::get('/produk', [ProdukController::class, 'index'])
     ->name('produk.index');
@@ -98,15 +100,22 @@ Route::get('/produk/{id}', [ProdukController::class, 'show'])
     Route::get('/mahasiswa/{nim}', [MahasiswaController::class, 'detail'])
     ->name('mahasiswa.detail');
 
-    Route::get('/jurusan', [JurusanController::class, 'index'])
+Route::get('/jurusan', [JurusanController::class, 'index'])
     ->name('jurusan.index');   
-    Route::get('/jurusan/create', [JurusanController::class, 'create'])
+
+Route::get('/jurusan/create', [JurusanController::class, 'create'])
     ->name('jurusan.create');
 
-    Route::post('/jurusan', [JurusanController::class, 'store'])
+Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])
+    ->name('jurusan.update');
+
+Route::post('/jurusan', [JurusanController::class, 'store'])
     ->name('jurusan.store');
 
-    Route::get('/jurusan/{id}', [JurusanController::class, 'show'])
+Route::get('/jurusan/{id}', [JurusanController::class, 'show'])
     ->name('jurusan.show'); 
 
     Route::get('/matakuliah', [MatakuliahController::class, 'index'])
@@ -120,3 +129,12 @@ Route::post('/matakuliah', [MatakuliahController::class, 'store'])
 
 Route::get('/matakuliah/{id}', [MatakuliahController::class, 'show'])
     ->name('matakuliah.show');
+
+Route::get('/berita', [BeritaController::class, 'index'])
+    ->name('berita.index');
+
+Route::get('/berita/create', [BeritaController::class, 'create'])
+    ->name('berita.create');
+
+Route::post('/berita', [BeritaController::class, 'store'])
+    ->name('berita.store');
